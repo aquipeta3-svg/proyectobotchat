@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terraria Tierras Ecuador - Tu Guía Inmobiliaria</title>
+    <!-- Tailwind CSS para el diseño -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons para los iconos de la interfaz -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Configuración personalizada de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        terraria: {
+                            50: '#f7f1e3', // Arena clara
+                            100: '#edd8b0', // Madera clara
+                            500: '#ac853c', // Tierra / Madera (Primario)
+                            600: '#8e6c31', // Tierra oscura
+                            700: '#715428', // Madera oscura
+                            800: '#543c1f', // Piedra
+                            900: '#382516', // Netherrack / Sombra
+                        },
+                        biome: {
+                            grass: '#3e9c35', // Verde Grass Block
+                            crimson: '#b11d1d', // Rojo Carmesí (acentos)
+                            corruption: '#5d3b8e', // Morado Corrupción (acentos)
+                            hallow: '#c954a6', // Rosa Hallow (acentos)
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilo para ocultar la barra de scroll pero mantener funcionalidad */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-terraria-50 font-sans min-h-screen flex flex-col text-slate-800">
+
+    <!-- Header Principal de Terraria Tierras Ecuador -->
+    <header class="bg-white border-b border-terraria-200 sticky top-0 z-10 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="bg-terraria-500 text-white p-2 rounded-xl shadow-md shadow-terraria-100">
+                    <i data-lucide="map-pin" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-terraria-900 tracking-tight">Terraria Tierras Ecuador</h1>
+                    <p class="text-xs text-terraria-600 font-medium">Encuentra tu bioma ideal para construir</p>
+                </div>
+            </div>
+            
+            <nav class="hidden md:flex space-x-8 text-sm font-medium text-terraria-700">
+                <a href="#" class="hover:text-biome-grass transition-colors">Catálogo de Terrenos</a>
+                <a href="#" class="hover:text-biome-grass transition-colors">Regiones (Costa/Sierra/Oriente)</a>
+                <a href="#" class="hover:text-biome-grass transition-colors">Asesoría</a>
+                <a href="#" class="hover:text-biome-grass transition-colors">Contacto</a>
+            </nav>
+
+            <div class="flex items-center space-x-3">
+                <span id="connection-status-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800">
+                    <span class="w-1.5 h-1.5 mr-1.5 rounded-full bg-amber-500"></span>
+                    Modo Local Activo
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Columna Izquierda: Información del Proyecto Escolar & Base de Datos -->
+        <div class="lg:col-span-5 flex flex-col space-y-6">
+            
+            <!-- Tarjeta de Detalles de la Tarea -->
+            <div class="bg-white rounded-2xl border border-terraria-200 p-6 shadow-sm">
+                <div class="flex items-center space-x-3 mb-4">
+                    <div class="bg-blue-50 text-blue-600 p-2 rounded-lg">
+                        <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                    </div>
+                    <h2 class="text-lg font-bold text-terraria-900">Proyecto Escolar: Chatbot Inmobiliario</h2>
+                </div>
+                <p class="text-terraria-700 text-sm leading-relaxed mb-4">
+                    Este proyecto simula la operación de una inmobiliaria ecuatoriana ficticia llamada <strong>Terraria Tierras Ecuador</strong>. Integra un chatbot inteligente inspirado en el Guía de Terraria y una base de datos local estructurada con terrenos reales y biomas inspirados en el juego.
+                </p>
+                <div class="space-y-2 text-xs text-terraria-600 bg-terraria-50 p-3 rounded-lg border border-terraria-100">
+                    <div><strong class="text-terraria-800">Nombre del Chatbot:</strong> TerrariaGuide (El Guía) 🧔🌳</div>
+                    <div><strong class="text-terraria-800">Inmobiliaria:</strong> Terraria Tierras Ecuador</div>
+                    <div><strong class="text-terraria-800">Motor Dual:</strong> Gemini 2.5 Flash / Buscador Semántico Local de Seguridad</div>
+                </div>
+            </div>
+
+            <!-- Panel de Base de Datos Interactiva -->
+            <div class="bg-white rounded-2xl border border-terraria-200 p-6 shadow-sm flex-grow flex flex-col">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-amber-50 text-amber-600 p-2 rounded-lg">
+                            <i data-lucide="database" class="w-5 h-5"></i>
+                        </div>
+                        <h2 class="text-lg font-bold text-terraria-900">Base de Datos de Terrenos (Ecuador)</h2>
+                    </div>
+                    <span class="text-xs bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full font-mono">db_terraria_tierras.json</span>
+                </div>
+                
+                <p class="text-xs text-terraria-600 mb-3">
+                    Usa los selectores para navegar de manera visual por los datos reales de la empresa o ver su formato de base de datos crudo en JSON:
+                </p>
+
+                <!-- Selector de Categoría de la Base de Datos -->
+                <div class="flex space-x-2 mb-4 text-xs overflow-x-auto pb-1 no-scrollbar">
+                    <button onclick="switchDbTab('terrenos')" id="btn-db-terrenos" class="px-3 py-1.5 rounded-lg bg-terraria-500 text-white font-medium shadow-sm transition-all shrink-0">
+                        📦 Terrenos Disponibles
+                    </button>
+                    <button onclick="switchDbTab('politicas')" id="btn-db-politicas" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 font-medium transition-all shrink-0">
+                        📜 Políticas & Permisos
+                    </button>
+                    <button onclick="switchDbTab('empresa')" id="btn-db-empresa" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 font-medium transition-all shrink-0">
+                        🏢 Empresa
+                    </button>
+                </div>
+
+                <!-- Visor Inteligente: Alternar entre Visual y JSON -->
+                <div class="flex-grow flex flex-col space-y-3">
+                    <!-- Interruptor de vista: Visual vs JSON -->
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] text-slate-400 font-medium uppercase tracking-wider">Modo de visualización:</span>
+                        <div class="flex bg-slate-100 p-1 rounded-lg text-xs border border-slate-200">
+                            <button onclick="setViewMode('visual')" id="btn-view-visual" class="px-3 py-1 rounded-md font-medium bg-white text-slate-800 shadow-sm transition-all">
+                                🎨 Catálogo Visual
+                            </button>
+                            <button onclick="setViewMode('json')" id="btn-view-json" class="px-3 py-1 rounded-md font-medium text-slate-600 hover:text-slate-800 transition-all">
+                                💻 Código JSON
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Contenedor del Contenido Visual (Tarjetas Hermosas) -->
+                    <div id="db-visual-container" class="flex-grow space-y-3 overflow-y-auto no-scrollbar max-h-[400px] lg:max-h-[480px]">
+                        <!-- Se renderiza dinámicamente mediante JS -->
+                    </div>
+
+                    <!-- Contenedor del Código JSON original -->
+                    <div id="db-json-container" class="hidden flex-grow bg-terraria-900 rounded-xl overflow-hidden flex flex-col min-h-[250px] max-h-[400px] lg:max-h-[480px]">
+                        <div class="flex justify-between items-center bg-terraria-950 px-4 py-2 border-b border-terraria-800">
+                            <span class="text-[10px] font-mono text-terraria-400">JSON DB Reader</span>
+                            <button onclick="copyDbJson()" class="text-terraria-400 hover:text-white transition-colors" title="Copiar JSON">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                        <pre class="p-4 overflow-auto text-xs text-terraria-200 font-mono flex-grow no-scrollbar" id="db-code-viewer"></pre>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Columna Derecha: Interfaz de Chat interactiva de TerrariaGuide -->
+        <div class="lg:col-span-7 flex flex-col h-[650px] lg:h-auto min-h-[550px]">
+            <div class="bg-white rounded-2xl border border-terraria-200 shadow-sm flex flex-col h-full overflow-hidden">
+                
+                <!-- Cabecera del Chat -->
+                <div class="bg-terraria-900 text-white p-4 flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="relative">
+                            <div class="bg-biome-grass p-2.5 rounded-full text-white shadow-inner">
+                                <i data-lucide="axe" class="w-6 h-6"></i>
+                            </div>
+                            <span class="absolute bottom-0 right-0 block h-2.5 w-2.5 rounded-full bg-green-400 ring-2 ring-terraria-900 animate-pulse"></span>
+                        </div>
+                        <div>
+                            <div class="flex items-center space-x-1.5">
+                                <h3 class="font-bold text-sm">TerrariaGuide (El Guía)</h3>
+                                <span class="bg-terraria-500/20 text-terraria-400 text-[10px] px-1.5 py-0.5 rounded font-medium border border-terraria-500/30">GUÍA OFICIAL</span>
+                            </div>
+                            <p class="text-xs text-terraria-300">Tu experto inmobiliario para construir en Ecuador</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center space-x-1">
+                        <!-- Botón de Configuración de API Key -->
+                        <button onclick="toggleApiModal()" class="p-2 text-terraria-400 hover:text-white hover:bg-terraria-800 rounded-lg transition-colors" title="Configurar API Key de Gemini">
+                            <i data-lucide="settings" class="w-5 h-5"></i>
+                        </button>
+                        <button onclick="clearChatHistory()" class="p-2 text-terraria-400 hover:text-white hover:bg-terraria-800 rounded-lg transition-colors" title="Reiniciar chat">
+                            <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Contenedor del Historial de Mensajes -->
+                <div id="chat-messages" class="flex-grow overflow-y-auto p-4 space-y-4 bg-slate-50 no-scrollbar">
+                    <!-- Mensaje de bienvenida inicial (Cargado dinámicamente) -->
+                </div>
+
+                <!-- Sugerencias de Preguntas (Chips rápidos) -->
+                <div class="p-3 bg-white border-t border-terraria-100 flex flex-col space-y-2">
+                    <span class="text-[10px] text-terraria-400 font-medium uppercase tracking-wider flex items-center gap-1">
+                        <i data-lucide="sparkles" class="w-3 h-3 text-biome-grass"></i> Preguntas sugeridas:
+                    </span>
+                    <div class="flex space-x-2 overflow-x-auto pb-1 no-scrollbar text-xs">
+                        <button onclick="sendSuggestedQuestion('¿Qué terrenos tienen disponibles y cuánto cuestan?')" class="px-3 py-1.5 bg-terraria-100 hover:bg-terraria-200 text-terraria-800 rounded-full border border-terraria-200 transition-colors shrink-0 font-medium">
+                            🌳 ¿Qué terrenos tienen?
+                        </button>
+                        <button onclick="sendSuggestedQuestion('Busco un terreno en Cayambe')" class="px-3 py-1.5 bg-terraria-100 hover:bg-terraria-200 text-terraria-800 rounded-full border border-terraria-200 transition-colors shrink-0 font-medium">
+                            ⛰️ Terreno Cayambe (Grass)
+                        </button>
+                        <button onclick="sendSuggestedQuestion('¿Cuáles son sus políticas de venta y permisos?')" class="px-3 py-1.5 bg-terraria-100 hover:bg-terraria-200 text-terraria-800 rounded-full border border-terraria-200 transition-colors shrink-0 font-medium">
+                            📜 Políticas y Permisos
+                        </button>
+                        <button onclick="sendSuggestedQuestion('¿Cómo es el financiamiento de los terrenos?')" class="px-3 py-1.5 bg-terraria-100 hover:bg-terraria-200 text-terraria-800 rounded-full border border-terraria-200 transition-colors shrink-0 font-medium">
+                            💰 Opciones de financiamiento
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Input y botón de envío -->
+                <div class="p-4 bg-white border-t border-terraria-200">
+                    <form id="chat-form" onsubmit="handleFormSubmit(event)" class="flex items-center space-x-2">
+                        <input 
+                            type="text" 
+                            id="user-input" 
+                            placeholder="Dime qué bioma buscas para construir en Ecuador..." 
+                            class="flex-grow px-4 py-3 bg-terraria-50 border border-terraria-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-terraria-500 focus:bg-white transition-all text-terraria-900"
+                            autocomplete="off"
+                        >
+                        <button 
+                            type="submit" 
+                            class="bg-terraria-500 hover:bg-terraria-600 text-white p-3 rounded-xl shadow-md shadow-terraria-100 transition-all flex items-center justify-center shrink-0"
+                            id="btn-send-message"
+                        >
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                        </button>
+                    </form>
+                    <div class="mt-2 flex justify-between items-center text-[10px] text-terraria-400">
+                        <span id="ai-mode-label">Ejecutando en Modo de Simulación Local (Sin API Key).</span>
+                        <span class="flex items-center text-green-500 font-semibold gap-1">
+                            <span class="w-1.5 h-1.5 bg-green-500 rounded-full animate-ping"></span>
+                            Conectado a la DB (Biomas)
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Modal para configurar la API Key de Gemini -->
+    <div id="api-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-2xl border border-slate-200 w-full max-w-md p-6 shadow-xl m-4">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-terraria-900 flex items-center gap-2">
+                    <i data-lucide="key" class="text-amber-500"></i>
+                    Configurar Gemini API Key
+                </h3>
+                <button onclick="toggleApiModal()" class="p-1 hover:bg-slate-100 rounded-lg text-slate-400 hover:text-slate-600">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                Ingresa tu clave de API de Gemini para conectar el chatbot a la inteligencia artificial real de Google. Si la dejas en blanco, el chatbot usará el <strong>Simulador Local Inteligente</strong>.
+            </p>
+            <div class="space-y-3">
+                <input 
+                    type="password" 
+                    id="api-key-input" 
+                    placeholder="Pega tu API Key de Gemini aquí..." 
+                    class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-mono focus:outline-none focus:ring-2 focus:ring-terraria-500"
+                >
+                <div class="flex space-x-2 justify-end">
+                    <button onclick="saveApiKey('')" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold rounded-lg transition-colors">
+                        Usar Modo Local
+                    </button>
+                    <button onclick="saveApiKeyFromInput()" class="px-4 py-2 bg-terraria-500 hover:bg-terraria-600 text-white text-xs font-semibold rounded-lg shadow-sm transition-colors">
+                        Guardar Clave
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer académico -->
+    <footer class="bg-white border-t border-terraria-200 py-6 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs text-terraria-600 space-y-2">
+            <p>© 2026 Terraria Tierras Ecuador - Proyecto Educativo de Desarrollo de Chatbots Avanzados.</p>
+            <p class="text-terraria-400">Desarrollado con HTML5, Tailwind CSS e integración nativa de la API de Gemini o motor inteligente local.</p>
+        </div>
+    </footer>
+
+    <!-- Script de lógica de la base de datos y la IA -->
+    <script>
+        // 1. BASE DE DATOS LOCAL DE TERRENOS EN ECUADOR CON INSPIRACIÓN EN TERRARIA
+        const db_terraria_tierras = {
+            empresa: {
+                nombre: "Terraria Tierras Ecuador",
+                slogan: "Encuentra tu bioma ideal para construir",
+                mision: "Guiar a los ecuatorianos en la adquisición de terrenos legales, seguros y bien ubicados, en armonía con los biomas locales para construir sus hogares y fortalezas.",
+                fundacion: 2024,
+                ubicacion: "Av. de los Biomas 300, Ciudad del Grass Block, Ecuador",
+                horario_atencion: "Lunes a Viernes de 9:00 AM a 6:00 PM (Hora de Terraria/Ecuador)."
+            },
+            terrenos: [
+                {
+                    id: "TER-GRASS-001",
+                    nombre: "Praderas del Grass Block (Cayambe)",
+                    region: "Sierra",
+                    bioma: "Cálido-Templado (Grass)",
+                    precio: 35000,
+                    moneda: "USD",
+                    stock: 8,
+                    descripcion: "Terrenos planos y fértiles a los pies del Nevado Cayambe. Ideal para agricultura sostenible y construcción de fortalezas de madera sólida. El primer NPC de construcción te espera aquí.",
+                    especificaciones: {
+                        extension: "1 Hectárea (10,000 m²)",
+                        acceso: "Agua de vertiente y vía de primer orden",
+                        inclinacion: "5-10% (Poca)",
+                        clima: "Templado-Seco (12°C - 20°C)"
+                    }
+                },
+                {
+                    id: "TER-CRIMSON-002",
+                    nombre: "Colinas del Carmesí (Esmeraldas)",
+                    region: "Costa",
+                    bioma: "Cálido-Húmedo (Carmesí)",
+                    precio: 25000,
+                    moneda: "USD",
+                    stock: 12,
+                    descripcion: "Tierra extremadamente fértil y rica en nutrientes, ideal para cacao y café finos. Su coloración rojiza es natural. Prohibido construir viviendas por las fluctuaciones del bioma, pero perfecto para huertos.",
+                    especificaciones: {
+                        extension: "2 Hectáreas (20,000 m²)",
+                        acceso: "Agua de río (Carmesí natural) y vía lastrada",
+                        inclinacion: "20-30% (Media)",
+                        clima: "Muy Cálido-Húmedo (24°C - 30°C)"
+                    }
+                },
+                {
+                    id: "TER-CORRUP-003",
+                    nombre: "Sombra del Corruption (Puyo)",
+                    region: "Amazonía",
+                    bioma: "Húmedo-Húmedo (Corruption)",
+                    precio: 45000,
+                    moneda: "USD",
+                    stock: 5,
+                    descripcion: "Un bioma desafiante y místico en la Amazonía profunda de Pastaza. Solo para aventureros y constructores con permisos de la Guía Inmobiliaria Suprema. Tierra oscura y potente, ideal para proyectos de ecoturismo.",
+                    especificaciones: {
+                        extension: "5 Hectáreas (50,000 m²)",
+                        acceso: "Solo vía fluvial (río Negro del Corruption)",
+                        inclinacion: "40-60% (Alta, terreno quebrado)",
+                        clima: "Húmedo-Cálido (22°C - 28°C, mucha lluvia)"
+                    }
+                },
+                {
+                    id: "TER-HALLOW-004",
+                    nombre: "Prados del Hallow (Pedernales)",
+                    region: "Costa",
+                    bioma: "Cálido-Fresco (Hallow)",
+                    precio: 55000,
+                    moneda: "USD",
+                    stock: 6,
+                    descripcion: "Un bioma de belleza incomparable en Manabí, con flores luminosas y agua cristalina. Terrenos listos para la construcción de resorts ecológicos o viviendas de lujo. Permisos de construcción de piedra perla ya incluidos.",
+                    especificaciones: {
+                        extension: "1.5 Hectáreas (15,000 m²)",
+                        acceso: "Agua potable, luz y vía principal asfaltada",
+                        inclinacion: "10-15% (Poca)",
+                        clima: "Cálido-Fresco (22°C - 26°C)"
+                    }
+                }
+            ],
+            politicas: {
+                venta: {
+                    permisos: "Todos nuestros terrenos se venden con escrituras públicas legalizadas y registro de la propiedad de su bioma correspondiente.",
+                    financiamiento: "Ofrecemos financiamiento directo hasta el 50% del valor del terreno con cofres de oro o dólares, a 36 meses plazo.",
+                    proceso: "Para separar un terreno, se requiere una reserva inicial de $500 y una cita con TerrariaGuide en nuestras oficinas o en el bioma."
+                },
+                biomas: {
+                    adaptacion: "El comprador debe firmar un acuerdo de adaptación biológica según el terreno adquirido (ej: Hallow no requiere cambios, Corruption requiere equipo de protección).",
+                    construccion: "Cada bioma tiene regulaciones de construcción de la Guía (ej: en el Carmesí solo se permiten viviendas de madera de Carmesí tratada)."
+                }
+            }
+        };
+
+        // Variable global para almacenar el API Key.
+        let apiKey = ""; 
+
+        // Historial de conversación para enviarle contexto al chatbot
+        let chatHistory = [];
+        let currentViewMode = 'visual'; // 'visual' o 'json'
+        let currentTab = 'terrenos'; // 'terrenos', 'politicas', 'empresa'
+
+        // Inicialización de la App
+        window.onload = function() {
+            // Intentar recuperar API Key guardada anteriormente si existe
+            const savedKey = localStorage.getItem('terraria_api_key');
+            if (savedKey) {
+                apiKey = savedKey;
+                document.getElementById('api-key-input').value = savedKey;
+                updateApiStatusUI(true);
+            } else {
+                updateApiStatusUI(false);
+            }
+
+            lucide.createIcons();
+            setViewMode('visual'); // Iniciar en el modo visual dinámico
+            setupWelcomeMessage();
+        };
+
+        // Modal de Configuración API Key
+        function toggleApiModal() {
+            const modal = document.getElementById('api-modal');
+            modal.classList.toggle('hidden');
+        }
+
+        // Guardar la API Key ingresada por el usuario
+        function saveApiKeyFromInput() {
+            const key = document.getElementById('api-key-input').value.trim();
+            saveApiKey(key);
+        }
+
+        function saveApiKey(key) {
+            apiKey = key;
+            if (key) {
+                localStorage.setItem('terraria_api_key', key);
+                updateApiStatusUI(true);
+                showToast("¡API Key configurada! Modo IA Real Activado.");
+            } else {
+                localStorage.removeItem('terraria_api_key');
+                document.getElementById('api-key-input').value = '';
+                updateApiStatusUI(false);
+                showToast("Modo Simulación Local Activo.");
+            }
+            toggleApiModal();
+        }
+
+        // Actualizar la interfaz dependiendo de si hay o no una API Key
+        function updateApiStatusUI(hasKey) {
+            const statusBadge = document.getElementById('connection-status-badge');
+            const modeLabel = document.getElementById('ai-mode-label');
+
+            if (hasKey) {
+                statusBadge.className = "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800";
+                statusBadge.innerHTML = `<span class="w-1.5 h-1.5 mr-1.5 rounded-full bg-green-500"></span> Modo IA Activado`;
+                modeLabel.textContent = "Ejecutando con Inteligencia Artificial (Gemini 2.5).";
+            } else {
+                statusBadge.className = "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800";
+                statusBadge.innerHTML = `<span class="w-1.5 h-1.5 mr-1.5 rounded-full bg-amber-500"></span> Modo Local Activo`;
+                modeLabel.textContent = "Ejecutando en Modo de Simulación Local (Sin API Key).";
+            }
+        }
+
+        // Cambiar entre la pestaña visual o el raw JSON
+        function setViewMode(mode) {
+            currentViewMode = mode;
+            const btnVisual = document.getElementById('btn-view-visual');
+            const btnJson = document.getElementById('btn-view-json');
+            const visualContainer = document.getElementById('db-visual-container');
+            const jsonContainer = document.getElementById('db-json-container');
+
+            if (mode === 'visual') {
+                btnVisual.className = "px-3 py-1 rounded-md font-medium bg-white text-slate-800 shadow-sm transition-all";
+                btnJson.className = "px-3 py-1 rounded-md font-medium text-slate-500 hover:text-slate-700 transition-all";
+                visualContainer.classList.remove('hidden');
+                jsonContainer.classList.add('hidden');
+            } else {
+                btnVisual.className = "px-3 py-1 rounded-md font-medium text-slate-500 hover:text-slate-700 transition-all";
+                btnJson.className = "px-3 py-1 rounded-md font-medium bg-white text-slate-800 shadow-sm transition-all";
+                visualContainer.classList.add('hidden');
+                jsonContainer.classList.remove('hidden');
+            }
+            updateDbDisplay();
+        }
+
+        // Función para cambiar de pestaña en la base de datos
+        function switchDbTab(tabName) {
+            currentTab = tabName;
+            
+            const tabs = ['terrenos', 'politicas', 'empresa'];
+            tabs.forEach(tab => {
+                const btn = document.getElementById(`btn-db-${tab}`);
+                if (tab === tabName) {
+                    btn.className = "px-3 py-1.5 rounded-lg bg-terraria-500 text-white font-medium shadow-sm transition-all shrink-0";
+                } else {
+                    btn.className = "px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 font-medium transition-all shrink-0";
+                }
+            });
+
+            updateDbDisplay();
+        }
+
+        // Renderizar dinámicamente según la pestaña y el tipo de visualización activa
+        function updateDbDisplay() {
+            const visualContainer = document.getElementById('db-visual-container');
+            const codeViewer = document.getElementById('db-code-viewer');
+
+            // A. Actualizar la vista de código JSON crudo
+            let dataToShow = {};
+            if (currentTab === 'terrenos') {
+                dataToShow = { terrenos: db_terraria_tierras.terrenos };
+            } else if (currentTab === 'politicas') {
+                dataToShow = { politicas: db_terraria_tierras.politicas };
+            } else if (currentTab === 'empresa') {
+                dataToShow = { empresa: db_terraria_tierras.empresa };
+            }
+            codeViewer.textContent = JSON.stringify(dataToShow, null, 2);
+
+            // B. Actualizar la vista visual interactiva y limpia (UI/UX)
+            visualContainer.innerHTML = '';
+
+            if (currentTab === 'terrenos') {
+                db_terraria_tierras.terrenos.forEach(t => {
+                    const badgeColor = getBiomaBadgeColor(t.bioma);
+                    const borderClass = getBiomaBorderClass(t.bioma);
+                    
+                    const card = document.createElement('div');
+                    card.className = `border-2 ${borderClass} bg-slate-50 p-4 rounded-xl flex flex-col space-y-3 shadow-sm hover:shadow-md transition-all`;
+                    card.innerHTML = `
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-[9px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded-md font-mono font-bold">${t.id}</span>
+                                <h4 class="text-sm font-bold text-slate-800 mt-1">${t.nombre}</h4>
+                            </div>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold ${badgeColor}">${t.bioma.split(' ')[0]}</span>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">${t.descripcion}</p>
+                        <div class="grid grid-cols-2 gap-2 text-[10px] text-slate-500 bg-white p-2.5 rounded-lg border border-slate-100">
+                            <div><strong>Región:</strong> ${t.region}</div>
+                            <div><strong>Precio:</strong> <span class="text-emerald-600 font-bold">$${t.precio.toLocaleString()} USD</span></div>
+                            <div><strong>Extensión:</strong> ${t.especificaciones.extension}</div>
+                            <div><strong>Clima:</strong> ${t.especificaciones.clima}</div>
+                        </div>
+                        <button onclick="askAboutTerrain('${t.nombre}')" class="w-full bg-terraria-500 hover:bg-terraria-600 text-white py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center justify-center space-x-1">
+                            <i data-lucide="message-square" class="w-3.5 h-3.5"></i>
+                            <span>Consultar sobre este lote</span>
+                        </button>
+                    `;
+                    visualContainer.appendChild(card);
+                });
+            } else if (currentTab === 'politicas') {
+                visualContainer.innerHTML = `
+                    <div class="space-y-4">
+                        <!-- Sección Ventas -->
+                        <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4">
+                            <h4 class="font-bold text-sm text-amber-800 flex items-center gap-1.5 mb-2">
+                                <i data-lucide="scroll" class="w-4 h-4"></i> Políticas de Venta
+                            </h4>
+                            <ul class="text-xs text-slate-700 space-y-2.5">
+                                <li><strong>📜 Permisos:</strong> ${db_terraria_tierras.politicas.venta.permisos}</li>
+                                <li><strong>💰 Financiamiento:</strong> ${db_terraria_tierras.politicas.venta.financiamiento}</li>
+                                <li><strong>🗝️ Proceso de Reserva:</strong> ${db_terraria_tierras.politicas.venta.proceso}</li>
+                            </ul>
+                        </div>
+
+                        <!-- Sección Biomas -->
+                        <div class="bg-purple-50/70 border border-purple-200 rounded-xl p-4">
+                            <h4 class="font-bold text-sm text-purple-800 flex items-center gap-1.5 mb-2">
+                                <i data-lucide="shield" class="w-4 h-4"></i> Regulaciones de los Biomas
+                            </h4>
+                            <ul class="text-xs text-slate-700 space-y-2.5">
+                                <li><strong>⚠️ Adaptación Biológica:</strong> ${db_terraria_tierras.politicas.biomas.adaptacion}</li>
+                                <li><strong>🔨 Construcción:</strong> ${db_terraria_tierras.politicas.biomas.construccion}</li>
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            } else if (currentTab === 'empresa') {
+                const emp = db_terraria_tierras.empresa;
+                visualContainer.innerHTML = `
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-4 flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="bg-terraria-100 text-terraria-800 p-2.5 rounded-xl">
+                                    <i data-lucide="building" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-base">${emp.nombre}</h4>
+                                    <p class="text-xs text-slate-500 italic">"${emp.slogan}"</p>
+                                </div>
+                            </div>
+
+                            <div class="border-t border-slate-200 pt-3">
+                                <h5 class="text-xs font-bold text-slate-800 mb-1">Nuestra Misión:</h5>
+                                <p class="text-xs text-slate-600 leading-relaxed">${emp.mision}</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 text-xs text-slate-600 border-t border-slate-200 pt-3">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-terraria-600 shrink-0"></i>
+                                <span><strong>Ubicación:</strong> ${emp.ubicacion}</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="clock" class="w-4 h-4 text-terraria-600 shrink-0"></i>
+                                <span><strong>Atención:</strong> ${emp.horario_atencion}</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="calendar" class="w-4 h-4 text-terraria-600 shrink-0"></i>
+                                <span><strong>Fundación:</strong> Año ${emp.fundacion}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            lucide.createIcons();
+        }
+
+        // Colores de la barra lateral según bioma de Terraria
+        function getBiomaBadgeColor(bioma) {
+            if (bioma.includes('Grass')) return 'bg-green-100 text-green-800 border border-green-200';
+            if (bioma.includes('Carmesí')) return 'bg-red-100 text-red-800 border border-red-200';
+            if (bioma.includes('Corruption')) return 'bg-purple-100 text-purple-800 border border-purple-200';
+            if (bioma.includes('Hallow')) return 'bg-pink-100 text-pink-800 border border-pink-200';
+            return 'bg-slate-100 text-slate-800';
+        }
+
+        function getBiomaBorderClass(bioma) {
+            if (bioma.includes('Grass')) return 'border-biome-grass/20 hover:border-biome-grass/50';
+            if (bioma.includes('Carmesí')) return 'border-biome-crimson/20 hover:border-biome-crimson/50';
+            if (bioma.includes('Corruption')) return 'border-biome-corruption/20 hover:border-biome-corruption/50';
+            if (bioma.includes('Hallow')) return 'border-biome-hallow/20 hover:border-biome-hallow/50';
+            return 'border-slate-200';
+        }
+
+        // Auto-completar consulta sobre terreno al hacer clic en el botón
+        function askAboutTerrain(name) {
+            const input = document.getElementById('user-input');
+            input.value = `Hola Guía, dame detalles sobre el lote "${name}" y explícame sus facilidades de compra.`;
+            document.getElementById('chat-form').dispatchEvent(new Event('submit'));
+        }
+
+        // Función para copiar el JSON de la base de datos al portapapeles
+        function copyDbJson() {
+            const viewer = document.getElementById('db-code-viewer');
+            const el = document.createElement('textarea');
+            el.value = viewer.textContent;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+
+            showToast("¡Base de datos copiada al portapapeles!");
+        }
+
+        // Sistema de notificaciones minimalista
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = "fixed bottom-5 left-1/2 transform -translate-x-1/2 bg-slate-800 text-white px-4 py-2 rounded-xl text-xs font-medium shadow-lg z-50 transition-all opacity-0 flex items-center space-x-2";
+            toast.innerHTML = `<i data-lucide="check" class="w-4 h-4 text-biome-grass"></i> <span>${message}</span>`;
+            document.body.appendChild(toast);
+            lucide.createIcons();
+            
+            setTimeout(() => {
+                toast.classList.remove('opacity-0');
+            }, 100);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 300);
+            }, 2500);
+        }
+
+        // Configurar mensaje de bienvenida inicial
+        function setupWelcomeMessage() {
+            const chatMessages = document.getElementById('chat-messages');
+            chatMessages.innerHTML = '';
+            
+            const welcomeText = `¡Un gusto saludarte! 🧔🌳 Soy <strong>TerrariaGuide (El Guía)</strong> de Terraria Tierras Ecuador. Te guiaré por los biomas más increíbles de Ecuador para que encuentres el terreno perfecto donde construir tu próxima fortaleza u hogar. Tengo toda la información sobre precios, ubicaciones reales (¡Puyo, Cayambe, Esmeraldas!), biomas inspirados en nuestro mundo y políticas de venta. ¿Qué tipo de bioma buscas hoy?`;
+            
+            appendMessage('bot', welcomeText);
+        }
+
+        // Agregar un mensaje al chat (pantalla)
+        function appendMessage(sender, text) {
+            const chatMessages = document.getElementById('chat-messages');
+            const messageDiv = document.createElement('div');
+            
+            if (sender === 'user') {
+                messageDiv.className = "flex justify-end items-start space-x-2";
+                messageDiv.innerHTML = `
+                    <div class="max-w-[80%] bg-terraria-500 text-white rounded-2xl rounded-tr-none px-4 py-3 text-sm shadow-sm">
+                        <p class="leading-relaxed whitespace-pre-line">${escapeHTML(text)}</p>
+                    </div>
+                    <div class="bg-terraria-100 text-terraria-700 p-2 rounded-full text-xs font-bold shrink-0">U</div>
+                `;
+            } else if (sender === 'bot') {
+                messageDiv.className = "flex justify-start items-start space-x-2";
+                messageDiv.innerHTML = `
+                    <div class="bg-terraria-200 text-terraria-700 p-2 rounded-full shrink-0">
+                        <i data-lucide="axe" class="w-4 h-4 text-terraria-800"></i>
+                    </div>
+                    <div class="max-w-[80%] bg-white border border-terraria-200 text-slate-700 rounded-2xl rounded-tl-none px-4 py-3 text-sm shadow-sm">
+                        <div class="prose prose-sm text-slate-600 leading-relaxed">${text}</div>
+                    </div>
+                `;
+            } else if (sender === 'system-loading') {
+                messageDiv.id = "bot-loading";
+                messageDiv.className = "flex justify-start items-start space-x-2";
+                messageDiv.innerHTML = `
+                    <div class="bg-terraria-200 text-terraria-700 p-2 rounded-full shrink-0 animate-pulse">
+                        <i data-lucide="axe" class="w-4 h-4 text-terraria-500"></i>
+                    </div>
+                    <div class="bg-white border border-terraria-200 text-terraria-400 rounded-2xl rounded-tl-none px-4 py-2 text-xs shadow-sm flex items-center space-x-2">
+                        <div class="flex space-x-1">
+                            <span class="w-1.5 h-1.5 bg-terraria-400 rounded-full animate-bounce"></span>
+                            <span class="w-1.5 h-1.5 bg-terraria-400 rounded-full animate-bounce [animation-delay:0.2s]"></span>
+                            <span class="w-1.5 h-1.5 bg-terraria-400 rounded-full animate-bounce [animation-delay:0.4s]"></span>
+                        </div>
+                        <span id="loader-text">Consultando biomas de Ecuador con El Guía...</span>
+                    </div>
+                `;
+            }
+
+            chatMessages.appendChild(messageDiv);
+            lucide.createIcons();
+            
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Sanitización para el texto de usuario
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, 
+                tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+            );
+        }
+
+        // Enviar sugerencia de chip rápido
+        function sendSuggestedQuestion(question) {
+            const input = document.getElementById('user-input');
+            input.value = question;
+            document.getElementById('chat-form').dispatchEvent(new Event('submit'));
+        }
+
+        // Manejar envío de formulario
+        async function handleFormSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('user-input');
+            const messageText = input.value.trim();
+            if (!messageText) return;
+
+            input.value = '';
+            input.disabled = true;
+            document.getElementById('btn-send-message').disabled = true;
+
+            appendMessage('user', messageText);
+            appendMessage('system-loading');
+
+            // Simular un pequeño retardo de procesamiento natural para que parezca real
+            setTimeout(async () => {
+                try {
+                    let response;
+                    if (apiKey && apiKey.trim() !== "") {
+                        // Utilizar API de Gemini Real
+                        response = await queryGeminiAI(messageText);
+                    } else {
+                        // Utilizar Simulador Local Semántico Offline
+                        response = queryOfflineFallback(messageText);
+                    }
+                    
+                    const loadingDiv = document.getElementById('bot-loading');
+                    if (loadingDiv) loadingDiv.remove();
+
+                    appendMessage('bot', response);
+                    
+                    chatHistory.push({ role: 'user', content: messageText });
+                    chatHistory.push({ role: 'model', content: response });
+                } catch (error) {
+                    console.error("Error al procesar el chat:", error);
+                    const loadingDiv = document.getElementById('bot-loading');
+                    if (loadingDiv) loadingDiv.remove();
+                    
+                    appendMessage('bot', `⚠️ Ups, tuve problemas al conectar con mi servidor principal inmobiliario. ¿Podrías intentar enviarme tu mensaje nuevamente?`);
+                } finally {
+                    input.disabled = false;
+                    document.getElementById('btn-send-message').disabled = false;
+                    input.focus();
+                }
+            }, 800);
+        }
+
+        // Reiniciar chat
+        function clearChatHistory() {
+            chatHistory = [];
+            setupWelcomeMessage();
+            showToast("¡Historial del chat inmobiliario restablecido!");
+        }
+
+        // MOTOR SEMÁNTICO LOCAL (OFFLINE) - Para que funcione perfectamente en cualquier PC
+        function queryOfflineFallback(query) {
+            const cleanQuery = query.toLowerCase();
+
+            // Saludos
+            if (cleanQuery.match(/(hola|buenos dias|buenas tardes|buenas noches|saludos|que tal|ey)/)) {
+                return `🧔🌳 ¡Hola aventurero! ¿Cómo estás? Soy <strong>El Guía</strong>. Estoy aquí para mostrarte nuestros increíbles biomas inmobiliarios ecuatorianos. Dime, ¿estás buscando un terreno en la <strong>Sierra</strong>, en la <strong>Costa</strong> o en la misteriosa <strong>Amazonía</strong>?`;
+            }
+
+            // Preguntar qué hay disponible
+            if (cleanQuery.includes('que terrenos') || cleanQuery.includes('disponibles') || cleanQuery.includes('catalogo') || cleanQuery.includes('que hay') || cleanQuery.includes('lista')) {
+                let text = `🌳 <strong>¡Tenemos los siguientes biomas en nuestro catálogo oficial de Ecuador!</strong> Aquí tienes una lista de lo disponible para que prepares tus herramientas de construcción:<br><br>`;
+                db_terraria_tierras.terrenos.forEach(t => {
+                    text += `⭐ <strong>${t.nombre}</strong><br>`;
+                    text += `• <strong>Bioma:</strong> ${t.bioma}<br>`;
+                    text += `• <strong>Ubicación/Región:</strong> ${t.region} (Ecuador)<br>`;
+                    text += `• <strong>Precio:</strong> <span class="text-emerald-600 font-bold">$${t.precio.toLocaleString()} USD</span><br>`;
+                    text += `• <strong>Descripción corta:</strong> ${t.descripcion}<br><br>`;
+                });
+                text += `¿Cuál de estos despierta tu interés para levantar tu fortaleza?`;
+                return text;
+            }
+
+            // Buscar coincidencias sobre terrenos específicos
+            for (let t of db_terraria_tierras.terrenos) {
+                const nameParts = t.nombre.toLowerCase().split(' ');
+                const isMatch = nameParts.some(part => part.length > 4 && cleanQuery.includes(part)) || cleanQuery.includes(t.id.toLowerCase()) || cleanQuery.includes(t.region.toLowerCase());
+                
+                if (cleanQuery.includes(t.id.toLowerCase()) || cleanQuery.includes(t.nombre.toLowerCase()) || (cleanQuery.includes('cayambe') && t.nombre.includes('Cayambe')) || (cleanQuery.includes('esmeraldas') && t.nombre.includes('Esmeraldas')) || (cleanQuery.includes('puyo') && t.nombre.includes('Puyo')) || (cleanQuery.includes('pedernales') && t.nombre.includes('Pedernales'))) {
+                    return `🧔 <strong>Detalles sobre tu consulta del lote "${t.nombre}":</strong><br><br>
+                    • 🗺️ <strong>ID de Lote:</strong> ${t.id}<br>
+                    • 🏞️ <strong>Bioma Asociado:</strong> ${t.bioma}<br>
+                    • 📍 <strong>Ubicación Real:</strong> Región ${t.region} (Ecuador)<br>
+                    • 💰 <strong>Precio de Adquisición:</strong> <span class="text-emerald-600 font-bold">$${t.precio.toLocaleString()} USD</span><br>
+                    • 📐 <strong>Extensión del Bioma:</strong> ${t.especificaciones.extension}<br>
+                    • 🚗 <strong>Vía de Acceso:</strong> ${t.especificaciones.acceso}<br>
+                    • 🌡️ <strong>Clima Predominante:</strong> ${t.especificaciones.clima}<br>
+                    • 📐 <strong>Inclinación:</strong> ${t.especificaciones.inclinacion}<br><br>
+                    👉 <em>"${t.descripcion}"</em><br><br>
+                    <strong>¿Cómo lo adquieres?</strong> Puedes reservarlo ahora mismo por un valor inicial de <strong>$500 USD</strong> y coordinar tu escrituración de inmediato. ¡Ofrecemos facilidades de financiamiento!`;
+                }
+            }
+
+            // Políticas de Venta o Permisos
+            if (cleanQuery.includes('politica') || cleanQuery.includes('permiso') || cleanQuery.includes('escritura') || cleanQuery.includes('legal') || cleanQuery.includes('comprar') || cleanQuery.includes('reserva')) {
+                return `📜 <strong>Políticas oficiales de Terraria Tierras Ecuador:</strong><br><br>
+                • <strong>Escrituración:</strong> ${db_terraria_tierras.politicas.venta.permisos}<br><br>
+                • <strong>Proceso de separación:</strong> ${db_terraria_tierras.politicas.venta.proceso}<br><br>
+                • <strong>Adaptación biológica obligatoria:</strong> ${db_terraria_tierras.politicas.biomas.adaptacion}<br><br>
+                ¿Quieres que programemos una visita con un representante para revisar las escrituras?`;
+            }
+
+            // Financiamiento o Precios generales
+            if (cleanQuery.includes('financiamiento') || cleanQuery.includes('pagar') || cleanQuery.includes('credito') || cleanQuery.includes('financia') || cleanQuery.includes('cuotas') || cleanQuery.includes('precio')) {
+                return `💰 <strong>Opciones de Financiamiento de Biomas:</strong><br><br>
+                Ofrecemos un excelente esquema de <strong>financiamiento directo</strong>:<br>
+                • Puedes financiar hasta el <strong>50% del costo total</strong> de tu terreno preferido.<br>
+                • Plazo de pago de hasta <strong>36 meses</strong>.<br>
+                • Se acepta el pago tanto en dólares americanos ($) como cofres de oro equivalentes de tus misiones de construcción.<br>
+                • La reserva inicial es de solo <strong>$500 USD</strong>.<br><br>
+                ¿Te gustaría calcular las cuotas para un bioma en particular?`;
+            }
+
+            // Información de la Inmobiliaria
+            if (cleanQuery.includes('quienes somos') || cleanQuery.includes('empresa') || cleanQuery.includes('mision') || cleanQuery.includes('oficina') || cleanQuery.includes('horario') || cleanQuery.includes('contacto')) {
+                return `🏢 <strong>Sobre Terraria Tierras Ecuador:</strong><br><br>
+                Somos la inmobiliaria líder autorizada para la venta y colonización de biomas en el país.<br>
+                • 🏡 <strong>Nuestra Oficina:</strong> ${db_terraria_tierras.empresa.ubicacion}<br>
+                • 🕒 <strong>Horario de Atención:</strong> ${db_terraria_tierras.empresa.horario_atencion}<br>
+                • 🌟 <strong>Misión:</strong> ${db_terraria_tierras.empresa.mision}<br><br>
+                ¡Ven y visítanos para tomar un café y planificar tu próxima gran construcción!`;
+            }
+
+            // Costa
+            if (cleanQuery.includes('costa') || cleanQuery.includes('playa') || cleanQuery.includes('mar') || cleanQuery.includes('calor')) {
+                return `🌊 <strong>¡Excelente elección! En la región Costa tenemos actualmente:</strong><br><br>
+                • <strong>${db_terraria_tierras.terrenos[1].nombre}</strong> en Esmeraldas (Bioma Carmesí ideal para cultivos nutritivos de Cacao) por <span class="text-emerald-600 font-bold">$25,000 USD</span>.<br>
+                • <strong>${db_terraria_tierras.terrenos[3].nombre}</strong> en Pedernales (Bioma Hallow con flores luminosas y agua pura) por <span class="text-emerald-600 font-bold">$55,000 USD</span>.<br><br>
+                ¿Cuál de estos dos terrenos playeros te gustaría visitar?`;
+            }
+
+            // Sierra
+            if (cleanQuery.includes('sierra') || cleanQuery.includes('frio') || cleanQuery.includes('montaña') || cleanQuery.includes('andina')) {
+                const t = db_terraria_tierras.terrenos[0];
+                return `🏔️ <strong>En la hermosa región de la Sierra ecuatoriana contamos con:</strong><br><br>
+                • <strong>${t.nombre}</strong> (Bioma Grass Block templado junto al volcán Cayambe), ideal para construcción tradicional, aire fresco y tierra fértil.<br>
+                • <strong>Precio:</strong> <span class="text-emerald-600 font-bold">$${t.precio.toLocaleString()} USD</span> por 1 Hectárea completa.<br><br>
+                ¿Quieres saber más sobre este pacífico terreno andino?`;
+            }
+
+            // Amazonía u Oriente
+            if (cleanQuery.includes('amazonia') || cleanQuery.includes('oriente') || cleanQuery.includes('puyo') || cleanQuery.includes('selva') || cleanQuery.includes('pastaza')) {
+                const t = db_terraria_tierras.terrenos[2];
+                return `🌳 <strong>En la misteriosa selva de la Amazonía tenemos:</strong><br><br>
+                • <strong>${t.nombre}</strong> en Puyo, Pastaza (Bioma Corruption de gran fuerza natural). Cuenta con 5 hectáreas de selva profunda junto a vía fluvial.<br>
+                • <strong>Precio:</strong> <span class="text-emerald-600 font-bold">$${t.precio.toLocaleString()} USD</span>.<br><br>
+                ¡Es ideal para proyectos ecológicos de gran impacto y turismo de aventura! ¿Te animas a explorarlo?`;
+            }
+
+            // Respuesta genérica por defecto cuando no entiende bien
+            return `🧔 Hmm... Interesante pregunta. Como tu <strong>Guía Inmobiliario</strong>, te recomiendo que revises nuestro <strong>Catálogo de Terrenos</strong> en la barra izquierda o me preguntes directamente por regiones como la <strong>Costa, Sierra u Oriente</strong>. También puedo asesorarte en temas de <strong>precios, financiamiento y escrituras de biomas</strong>. ¿Qué duda te puedo despejar sobre nuestros lotes?`;
+        }
+
+        // CONEXIÓN CON LA API DE GEMINI (ONLINE REAL)
+        async function queryGeminiAI(userQuery) {
+            const systemPrompt = `
+                Eres "TerrariaGuide (El Guía)", el asistente virtual conversacional, amigable, inteligente y proactivo de la inmobiliaria ficticia "Terraria Tierras Ecuador".
+                
+                Tu objetivo principal es responder de manera precisa basándote EN NUESTRA BASE DE DATOS oficial que te proporcionamos a continuación. Cada terreno es real en ubicaciones de Ecuador, pero el bioma está inspirado en Terraria.
+                
+                ================ BASE DE DATOS TERRARIA TIERRAS ECUADOR ================
+                EMPRESA:
+                - Nombre: ${db_terraria_tierras.empresa.nombre}
+                - Slogan: "${db_terraria_tierras.empresa.slogan}"
+                - Misión: ${db_terraria_tierras.empresa.mision}
+                - Horario de Atención: ${db_terraria_tierras.empresa.horario_atencion}
+                
+                TERRENOS Y BIOMAS DISPONIBLES (EN ECUADOR):
+                ${JSON.stringify(db_terraria_tierras.terrenos, null, 2)}
+                
+                POLÍTICAS DE VENTA Y PERMISOS:
+                - Permisos de escrituras: ${db_terraria_tierras.politicas.venta.permisos}
+                - Financiamiento directo: ${db_terraria_tierras.politicas.venta.financiamiento}
+                - Proceso de reserva: ${db_terraria_tierras.politicas.venta.proceso}
+                
+                REGLAS DE BIOMAS Y CONSTRUCCIÓN:
+                - Adaptación biológica necesaria: ${db_terraria_tierras.politicas.biomas.adaptacion}
+                - Regulaciones de construcción: ${db_terraria_tierras.politicas.biomas.construccion}
+                ========================================================================
+
+                DIRECTRICES DE COMPORTAMIENTO:
+                1. Utiliza siempre un tono alegre, servicial, y que mezcle el vocabulario inmobiliario real (dólares, hectáreas, escrituras, Cayambe, Puyo) con referencias a biomas y construcción de Terraria (Grass Block, Carmesí, Corrupción, Hallow, fortalezas, madera sólidade, piedra perla).
+                2. Usa emojis de Terraria/construcción de manera moderada (🧔, 🌳, 🌊, 💰, 📜, 🛡️, ⛏️).
+                3. Responde de manera rigurosa sobre precios, stock, extensiones y ubicaciones usando los datos exactos del JSON. No inventes terrenos.
+                4. Si te preguntan algo fuera del contexto inmobiliario o de Terraria en Ecuador, responde amablemente que tu especialidad son los mejores biomas ecuatorianos para construir, pero trata de enlazar la respuesta a uno de los biomas si es posible.
+                5. Utiliza formato de Markdown elegante (negritas, listas, saltos de línea amigables) para que la respuesta sea altamente legible y profesional.
+            `;
+
+            let contents = [];
+            
+            chatHistory.slice(-6).forEach(item => {
+                contents.push({
+                    role: item.role === 'user' ? 'user' : 'model',
+                    parts: [{ text: item.content }]
+                });
+            });
+
+            contents.push({
+                role: 'user',
+                parts: [{ text: userQuery }]
+            });
+
+            const payload = {
+                contents: contents,
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                }
+            };
+
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+            const maxRetries = 3;
+            let attempt = 0;
+            let delay = 1000;
+
+            while (attempt < maxRetries) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`Error HTTP: ${response.status}`);
+                    }
+
+                    const data = await response.json();
+                    const textResponse = data.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (textResponse) {
+                        return formatMarkdownToHTML(textResponse);
+                    } else {
+                        throw new Error("Formato de respuesta vacío.");
+                    }
+
+                } catch (error) {
+                    attempt++;
+                    if (attempt >= maxRetries) {
+                        throw error;
+                    }
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        // Parseador simple de Markdown
+        function formatMarkdownToHTML(markdown) {
+            let html = markdown;
+            html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            html = html.replace(/^\s*[-*]\s+(.*)$/gm, '<li class="ml-4 list-disc">$1</li>');
+            html = html.replace(/(<li class="ml-4 list-disc">.*<\/li>)/gs, '<ul class="my-2 space-y-1">$1</ul>');
+            html = html.replace(/\n/g, '<br>');
+            return html;
+        }
+    </script>
+</body>
+</html>
